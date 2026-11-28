@@ -42,6 +42,7 @@ static bool run_sim(t_sim *sim)
     {
         pthread_mutex_lock(&sim->scheduler.mutex);
         sim->stopped = true;
+        pthread_cond_broadcast(&sim->scheduler.cond);
         pthread_mutex_unlock(&sim->scheduler.mutex);
     }
     join_coders(sim, created);

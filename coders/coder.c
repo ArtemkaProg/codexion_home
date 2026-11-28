@@ -47,6 +47,7 @@ bool acquire_dongles(t_coder *coder)
 {
     t_sim   *sim;
     t_request request;
+    bool acquired
 
     sim = coder->sim;
     pthread_mutex_lock(&sim->scheduler.mutex);
@@ -66,7 +67,9 @@ bool acquire_dongles(t_coder *coder)
         pthread_cond_wait(&sim->scheduler.cond,
             &sim->scheduler.mutex);
     }
+    acquired = (!sim->stopped && has_dongles(coder));
     pthread_mutex_unlock(&sim->scheduler.mutex);
+    return (acquired);
 }
 
 void *coder_routine(void *arg)

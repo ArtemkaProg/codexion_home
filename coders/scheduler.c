@@ -127,6 +127,7 @@ bool process_requests(t_sim *sim)
 
     pop_request(&sim->scheduler,
         get_comparator(sim->config.scheduler));
+    pthread_cond_broadcast(&sim->scheduler.cond);
 
     return (true);
 }
