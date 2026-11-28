@@ -61,6 +61,7 @@ static void release_dongles(t_coder *coder)
     right->available_at = available;
     while (process_requests(sim))
         ;
+    pthread_cond_broadcast(&sim->scheduler.cond);
     pthread_mutex_unlock(&sim->scheduler.mutex);
 }
 
