@@ -30,8 +30,8 @@ static bool init_scheduler(t_sim *sim)
     if (pthread_mutex_init(&sim->scheduler.mutex, NULL) != 0)
         return (free(sim->scheduler.heap), false);
     if (pthread_cond_init(&sim->scheduler.cond, NULL) != 0)
-        return (free(sim->scheduler.heap),
-            free(sim->scheduler.mutex), false);
+        return (pthread_mutex_destroy(&sim->scheduler.mutex),
+            free(sim->scheduler.heap), false);
     return (true);
 }
 
