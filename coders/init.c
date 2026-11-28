@@ -1,6 +1,6 @@
 #include "codexion.h"
 
-static bool init_coders_dongles(t_sim *sim)
+static void init_coders_dongles(t_sim *sim)
 {
     int i;
 
@@ -15,15 +15,8 @@ static bool init_coders_dongles(t_sim *sim)
         sim->coders[i].sim = sim;
         sim->dongles[i].owner_id = -1;
         sim->dongles[i].available_at = 0;
-        if (pthread_mutex_init(&sim->dongles[i].mutex, NULL) != 0)
-        {
-            while (i > 0)
-                pthread_mutex_destroy(&sim->dongles[--i].mutex);
-            return (false);
-        }
         i++;
     }
-    return (true);
 }
 
 static bool init_scheduler(t_sim *sim)
@@ -36,18 +29,6 @@ static bool init_scheduler(t_sim *sim)
     sim->scheduler.next_sequence = 0;
     if (pthread_mutex_init(&sim->scheduler.mutex, NULL) != 0)
         return (free(sim->scheduler.heap), false);
-    if (pthread_cond_init(&sim->scheduler.cond, NULL) != 0)
-        return (pthread_mutex_destroy(&sim->scheduler.mutex),
-            free(sim->scheduler.heap), false);
-    return (true);
-}
-
-static bool init_sim_mutexes(t_sim *sim)
-{
-    if (pthread_mutex_init(&sim->state_mutex, NULL) != 0)
-        return (false);
-    if (pthread_mutex_init(&sim->print_mutex, NULL) != 0)
-        return (pthread_mutex_destroy(&sim->state_mutex), false);
     return (true);
 }
 
@@ -59,12 +40,9 @@ bool    init_sim(t_sim *sim)
     sim->dongles = malloc(sizeof(t_dongle) * sim->config.number_of_coders);
     if (!sim->dongles)
         return (free(sim->coders), false);
-    if (!init_coders_dongles(sim))
-        return (free(sim->coders), free(sim->dongles), false);
+    init_coders_dongles(sim);
     if (!init_scheduler(sim))
-        return (clean_before_scheduler(sim), false);
-    if (!init_sim_mutexes(sim))
-        return (clean_before_sim_mutexes(sim), false);
+        return (free_sim_arrays(sim), false);
     sim->start_time = get_time_ms();
     sim->stopped = false;
     return (true);

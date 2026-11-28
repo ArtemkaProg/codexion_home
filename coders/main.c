@@ -32,26 +32,19 @@ static bool launch_coders(t_sim *sim, int *created)
     return (true);
 }
 
-bool run_sim(t_sim *sim)
+static bool run_sim(t_sim *sim)
 {
     int created;
     bool success;
 
-    if (pthread_create(&sim->scheduler_thread,
-            NULL, scheduler_routine, sim) != 0)
-        return (false);
-
     success = launch_coders(sim, &created);
-
-    // TEMP: кодери поки завершуються після надсилання запиту.
+    if (!success)
+    {
+        pthread_mutex_lock(&sim->scheduler.mutex);
+        sim->stopped = true;
+        pthread_mutex_unlock(&sim->scheduler.mutex);
+    }
     join_coders(sim, created);
-
-    pthread_mutex_lock(&sim->scheduler.mutex);
-    sim->stopped = true;
-    pthread_cond_broadcast(&sim->scheduler.cond);
-    pthread_mutex_unlock(&sim->scheduler.mutex);
-
-    pthread_join(sim->scheduler_thread, NULL);
     return (success);
 }
 
@@ -66,7 +59,8 @@ int main(int argc, char **args)
         printf("Error: Failed to initialize simulation\n");
         return (1);
     }
-    run_sim(&sim);
+    if (!run_sim(&sim))
+        return (clean_sim(&sim), 1);
     printf("Number of coders: %d\n", sim.config.number_of_coders);
     printf("Start time: %ld ms\n", get_time_ms() - sim.start_time);
     clean_sim(&sim);

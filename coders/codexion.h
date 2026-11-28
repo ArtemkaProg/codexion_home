@@ -1,3 +1,6 @@
+#ifndef CODEXION_H
+#define CODEXION_H
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
@@ -16,7 +19,6 @@ typedef enum e_scheduler
 
 typedef struct s_dongle
 {
-    pthread_mutex_t mutex;
     int     owner_id;
     long    available_at;
 } t_dongle;
@@ -47,7 +49,6 @@ typedef struct s_scheduler
     int             capacity;
     long        next_sequence;
     pthread_mutex_t mutex;
-    pthread_cond_t  cond;
 }   t_scheduler;
 
 typedef struct s_config
@@ -68,10 +69,6 @@ typedef struct s_sim
     t_coder         *coders;
     t_dongle        *dongles;
     t_scheduler     scheduler;
-    pthread_t       scheduler_thread;
-    pthread_t       monitor;
-    pthread_mutex_t state_mutex;
-    pthread_mutex_t print_mutex;
     long            start_time;
     int             stopped;
 }   t_sim;
@@ -82,11 +79,11 @@ bool    parse_config(int argc, char **args, t_config *config);
 bool    init_sim(t_sim *sim);
 long    get_time_ms(void);
 void    clean_sim(t_sim *sim);
-void    clean_before_scheduler(t_sim *sim);
-void    clean_before_sim_mutexes(t_sim *sim);
-void    clean_scheduler(t_sim *sim);
+void    free_sim_arrays(t_sim *sim);
 void    *coder_routine(void *arg);
-void    *scheduler_routine(void *arg);
 bool    acquire_dongles(t_coder *coder);
+/* Caller holds scheduler.mutex for queue and dongle operations. */
 void    push_request(t_sim *sim, t_request request);
 bool    process_requests(t_sim *sim);
+
+#endif

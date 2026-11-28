@@ -21,8 +21,7 @@ static t_cmp get_comparator(t_scheduler_type type)
     return (fifo);
 }
 
-void heapify_up(t_request *heap, int size,
-    bool (*cmp)(t_request *, t_request *))
+static void heapify_up(t_request *heap, int size, t_cmp cmp)
 {
     int i;
     int parent;
@@ -41,8 +40,7 @@ void heapify_up(t_request *heap, int size,
     }
 }
 
-void heapify_down(t_request *heap, int size,
-    bool (*cmp)(t_request *, t_request *))
+static void heapify_down(t_request *heap, int size, t_cmp cmp)
 {
     int i;
     int left;
@@ -102,22 +100,17 @@ void push_request(t_sim *sim, t_request request)
     scheduler->size++;
     heapify_up(scheduler->heap, scheduler->size,
         get_comparator(sim->config.scheduler));
-    pthread_cond_signal(&scheduler->cond);
 }
 
-t_request pop_request(t_scheduler *scheduler,
+static void pop_request(t_scheduler *scheduler,
     bool (*cmp)(t_request *, t_request *))
 {
-    t_request request;
-
-    request = scheduler->heap[0];
     scheduler->size--;
     if (scheduler->size > 0)
     {
         scheduler->heap[0] = scheduler->heap[scheduler->size];
         heapify_down(scheduler->heap, scheduler->size, cmp);
     }
-    return (request);
 }
 
 bool process_requests(t_sim *sim)
@@ -136,25 +129,4 @@ bool process_requests(t_sim *sim)
         get_comparator(sim->config.scheduler));
 
     return (true);
-}
-
-void *scheduler_routine(void *arg)
-{
-    t_sim *sim;
-
-    sim = (t_sim *)arg;
-    pthread_mutex_lock(&sim->scheduler.mutex);
-
-    while (!sim->stopped)
-    {
-        if (sim->scheduler.size == 0 ||
-            !process_requests(sim))
-        {
-            pthread_cond_wait(&sim->scheduler.cond,
-                &sim->scheduler.mutex);
-        }
-    }
-
-    pthread_mutex_unlock(&sim->scheduler.mutex);
-    return (NULL);
 }
