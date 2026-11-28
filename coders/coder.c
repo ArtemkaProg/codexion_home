@@ -28,6 +28,21 @@ static void set_request(t_coder *coder, t_request *request)
     request->sequence = sim->scheduler.next_sequence++;
 }
 
+static bool has_dongles(t_coder *coder)
+{
+    t_dongle *left;
+    t_dongle *right;
+    t_sim *sim;
+    bool has_dongles;
+
+    sim = coder->sim;
+    left = &sim->dongles[coder->left_dongle];
+    right = &sim->dongles[coder->right_dongle];
+    has_dongles = (left->owner_id == coder->id &&
+            right->owner_id == coder->id);
+    return (has_dongles);
+}
+
 bool acquire_dongles(t_coder *coder)
 {
     t_sim   *sim;
@@ -46,10 +61,12 @@ bool acquire_dongles(t_coder *coder)
     push_request(sim, request);
     while (process_requests(sim))
         ;
-
+    while (!sim->stopped && !has_dongles(coder))
+    {
+        pthread_cond_wait(&sim->scheduler.cond,
+            &sim->scheduler.mutex);
+    }
     pthread_mutex_unlock(&sim->scheduler.mutex);
-
-    return (false); // TODO: wait for ownership before running the compile cycle
 }
 
 void *coder_routine(void *arg)
