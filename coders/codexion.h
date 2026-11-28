@@ -49,6 +49,7 @@ typedef struct s_scheduler
     int             capacity;
     long        next_sequence;
     pthread_mutex_t mutex;
+    pthread_cond_t cond;
 }   t_scheduler;
 
 typedef struct s_config
