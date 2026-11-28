@@ -43,11 +43,32 @@ static bool has_dongles(t_coder *coder)
     return (has_dongles);
 }
 
+static void release_dongles(t_coder *coder)
+{
+    t_sim *sim;
+    t_dongle *left;
+    t_dongle *right;
+    long available;
+
+    sim = coder->sim;
+    pthread_mutex_lock(&sim->scheduler.mutex);
+    left = &sim->dongles[coder->left_dongle];
+    right = &sim->dongles[coder->right_dongle];
+    left->owner_id = -1;
+    right->owner_id = -1;
+    available = get_time_ms() + sim->config.dongle_cooldown;
+    left->available_at = available;
+    right->available_at = available;
+    while (process_requests(sim))
+        ;
+    pthread_mutex_unlock(&sim->scheduler.mutex);
+}
+
 bool acquire_dongles(t_coder *coder)
 {
     t_sim   *sim;
     t_request request;
-    bool acquired
+    bool acquired;
 
     sim = coder->sim;
     pthread_mutex_lock(&sim->scheduler.mutex);
