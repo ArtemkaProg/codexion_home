@@ -1,5 +1,14 @@
 #include "codexion.h"
 
+static struct timespec ms_to_timespec(long time_ms)
+{
+    struct timespec result;
+
+    result.tv_sec = time_ms / 1000
+    result.tv_nsec = (time_ms % 1000) * 1000000L
+    return (result);
+}
+
 static bool simulation_stopped(t_sim *sim)
 {
     bool stopped;

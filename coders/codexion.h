@@ -1,14 +1,15 @@
 #ifndef CODEXION_H
-#define CODEXION_H
+# define CODEXION_H
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <ctype.h>
-#include <pthread.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <ctype.h>
+# include <pthread.h>
+# include <time.h>
 
-#define bool int
-#define true 1
-#define false 0
+# define bool int
+# define true 1
+# define false 0
 
 typedef enum e_scheduler
 {

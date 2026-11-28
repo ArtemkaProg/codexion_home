@@ -19,6 +19,20 @@ static void init_coders_dongles(t_sim *sim)
     }
 }
 
+static bool init_cond(t_sim *sim)
+{
+    pthread_condattr_t attr;
+    int status;
+
+    if (pthread_condattr_init(&attr) != 0)
+        return (false);
+    if (pthread_condattr_setclock(&attr, CLOCK_MONOTONIC) != 0)
+        return (pthread_condattr_destroy(&attr), false);
+    status = pthread_cond_init(&sim->scheduler.cond, &attr);
+    pthread_condattr_destroy(&attr);
+    return (status == 0);
+}
+
 static bool init_scheduler(t_sim *sim)
 {
     sim->scheduler.heap = malloc(sizeof(t_request) * sim->config.number_of_coders);
@@ -29,7 +43,7 @@ static bool init_scheduler(t_sim *sim)
     sim->scheduler.next_sequence = 0;
     if (pthread_mutex_init(&sim->scheduler.mutex, NULL) != 0)
         return (free(sim->scheduler.heap), false);
-    if (pthread_cond_init(&sim->scheduler.cond, NULL) != 0)
+    if (!init_cond(sim))
         return (pthread_mutex_destroy(&sim->scheduler.mutex),
             free(sim->scheduler.heap), false);
     return (true);
