@@ -88,6 +88,6 @@ void    *coder_routine(void *arg);
 bool    acquire_dongles(t_coder *coder);
 void    push_request(t_sim *sim, t_request request);
 bool    process_requests(t_sim *sim);
-void *monitor_routine(void *arg)
+void    *monitor_routine(void *arg);
 
 #endif

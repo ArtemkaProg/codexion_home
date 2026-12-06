@@ -32,7 +32,7 @@ static bool launch_coders(t_sim *sim, int *created)
     return (true);
 }
 
-static launch_monitor(t_sim *sim)
+static bool launch_monitor(t_sim *sim)
 {
     if (pthread_create(&sim->monitor, NULL, monitor_routine, sim) != 0)
     {
@@ -46,6 +46,9 @@ static bool run_sim(t_sim *sim)
 {
     int created;
     bool success;
+
+    if (!launch_monitor(sim))
+        return (false);
 
     success = launch_coders(sim, &created);
     if (!success)
