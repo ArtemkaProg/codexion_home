@@ -61,6 +61,7 @@ static bool run_sim(t_sim *sim)
     }
     join_coders(sim, created);
     // temp
+    i = 0;
     while (i < sim->config.number_of_coders)
     {
         printf("Coder %d: %d compiles\n",
