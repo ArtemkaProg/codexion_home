@@ -21,13 +21,11 @@ static t_cmp get_comparator(t_scheduler_type type)
     return (fifo);
 }
 
-static void heapify_up(t_request *heap, int size, t_cmp cmp)
+static void heapify_up(t_request *heap, int i, t_cmp cmp)
 {
-    int i;
     int parent;
     t_request temp;
 
-    i = size - 1;
     while (i > 0)
     {
         parent = (i - 1) / 2;
@@ -40,15 +38,14 @@ static void heapify_up(t_request *heap, int size, t_cmp cmp)
     }
 }
 
-static void heapify_down(t_request *heap, int size, t_cmp cmp)
+static void heapify_down(t_request *heap, int size,
+    int i, t_cmp cmp)
 {
-    int i;
     int left;
     int right;
     int smallest;
     t_request temp;
 
-    i = 0;
     while (1)
     {
         left = 2 * i + 1;
@@ -98,36 +95,100 @@ void push_request(t_sim *sim, t_request request)
     scheduler = &sim->scheduler;
     scheduler->heap[scheduler->size] = request;
     scheduler->size++;
-    heapify_up(scheduler->heap, scheduler->size,
+    heapify_up(scheduler->heap, scheduler->size - 1,
         get_comparator(sim->config.scheduler));
 }
 
-static void pop_request(t_scheduler *scheduler,
-    bool (*cmp)(t_request *, t_request *))
+// static void pop_request(t_scheduler *scheduler,
+//     bool (*cmp)(t_request *, t_request *))
+// {
+//     scheduler->size--;
+//     if (scheduler->size > 0)
+//     {
+//         scheduler->heap[0] = scheduler->heap[scheduler->size];
+//         heapify_down(scheduler->heap, scheduler->size, 0, cmp);
+//     }
+// }
+
+static bool request_ready(t_sim *sim, t_request *request)
 {
-    scheduler->size--;
-    if (scheduler->size > 0)
+    t_coder  *coder;
+    t_dongle *left;
+    t_dongle *right;
+    long     now;
+
+    coder = &sim->coders[request->coder_id - 1];
+    left = &sim->dongles[coder->left_dongle];
+    right = &sim->dongles[coder->right_dongle];
+    now = get_time_ms();
+    if (left == right)
+        return (false);
+    if (left->owner_id != -1 || right->owner_id != -1)
+        return (false);
+    if (left->available_at > now || right->available_at > now)
+        return (false);
+    return (true);
+}
+
+static int find_available_request(t_sim *sim)
+{
+    t_scheduler *scheduler;
+    t_cmp cmp;
+    int best;
+    int i;
+
+    scheduler = &sim->scheduler;
+    cmp = get_comparator(sim->config.scheduler);
+    best = -1;
+    i = 0;
+    while (i < scheduler->size)
     {
-        scheduler->heap[0] = scheduler->heap[scheduler->size];
-        heapify_down(scheduler->heap, scheduler->size, cmp);
+        if (request_ready(sim, &scheduler->heap[i]))
+        {
+            if (best == -1 || cmp(&scheduler->heap[i],
+                    &scheduler->heap[best]))
+                best = i;
+        }
+        i++;
     }
+    return (best);
+}
+
+static void remove_request(t_scheduler *scheduler,
+    int index, t_cmp cmp)
+{
+    int parent;
+
+    scheduler->size--;
+    if (index == scheduler->size)
+        return ;
+    scheduler->heap[index] = scheduler->heap[scheduler->size];
+    parent = (index - 1) / 2;
+    if (index > 0 && cmp(&scheduler->heap[index],
+            &scheduler->heap[parent]))
+        heapify_up(scheduler->heap, index, cmp);
+    else
+        heapify_down(scheduler->heap, scheduler->size, index, cmp);
 }
 
 bool process_requests(t_sim *sim)
 {
     t_request request;
+    int index;
 
-    if (sim->scheduler.size == 0)
+    index = find_available_request(sim);
+    if (index == -1)
         return (false);
-
-    request = sim->scheduler.heap[0];
-
+    request = sim->scheduler.heap[index];
     if (!give_dongles(sim, &request))
         return (false);
-
-    pop_request(&sim->scheduler,
+    printf("[%ld ms] GRANT Coder %d, seq=%ld, deadline=%ld\n",
+        get_time_ms() - sim->start_time,
+        request.coder_id,
+        request.sequence,
+        request.deadline - sim->start_time);
+    remove_request(&sim->scheduler, index,
         get_comparator(sim->config.scheduler));
     pthread_cond_broadcast(&sim->scheduler.cond);
-
     return (true);
 }

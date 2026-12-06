@@ -10,21 +10,40 @@ static struct timespec ms_to_timespec(long time_ms)
     return (result);
 }
 
-static long cooldown_end(t_sim *sim)
+static long request_cooldown_end(t_sim *sim, t_request *request)
 {
     t_coder *coder;
     t_dongle *left;
     t_dongle *right;
 
-    if (sim->scheduler.size == 0)
-        return (0);
-    coder = &sim->coders[sim->scheduler.heap[0].coder_id - 1];
+    coder = &sim->coders[request->coder_id - 1];
     left = &sim->dongles[coder->left_dongle];
     right = &sim->dongles[coder->right_dongle];
-    if (left == right || left->owner_id != -1 ||
-        right->owner_id != -1)
+    if (left == right)
+        return (0);
+    if (left->owner_id != -1 || right->owner_id != -1)
         return (0);
     return (max(left->available_at, right->available_at));
+}
+
+static long cooldown_end(t_sim *sim)
+{
+    long nearest;
+    long ready_at;
+    int i;
+
+    nearest = 0;
+    i = 0;
+    while (i < sim->scheduler.size)
+    {
+        ready_at = request_cooldown_end(sim,
+                &sim->scheduler.heap[i]);
+        if (ready_at != 0
+            && (nearest == 0 || ready_at < nearest))
+            nearest = ready_at;
+        i++;
+    }
+    return (nearest);
 }
 
 static int wait_for_change(t_sim *sim)
@@ -126,6 +145,7 @@ static void release_dongles(t_coder *coder)
     available = get_time_ms() + sim->config.dongle_cooldown;
     left->available_at = available;
     right->available_at = available;
+    log_event(coder, "released dongles");
     while (!sim->stopped && process_requests(sim))
         ;
     pthread_cond_broadcast(&sim->scheduler.cond);
@@ -150,6 +170,11 @@ bool acquire_dongles(t_coder *coder)
     }
     set_request(coder, &request);
     push_request(sim, request);
+    printf("[%ld ms] REQUEST Coder %d, seq=%ld, deadline=%ld\n",
+        get_time_ms() - sim->start_time,
+        request.coder_id,
+        request.sequence,
+        request.deadline - sim->start_time);
     while (process_requests(sim))
         ;
     while (!sim->stopped && !has_dongles(coder))
@@ -181,6 +206,9 @@ static bool compile(t_coder *coder)
         return (false);
     }
     coder->last_compile_start = get_time_ms();
+    pthread_cond_broadcast(&sim->scheduler.cond);
+    coder->last_compile_start = get_time_ms();
+    log_event(coder, "started compiling");
     pthread_cond_broadcast(&sim->scheduler.cond);
     pthread_mutex_unlock(&sim->scheduler.mutex);
     if (!wait_phase(sim, sim->config.time_to_compile))

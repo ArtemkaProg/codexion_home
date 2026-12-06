@@ -1,0 +1,142 @@
+[0 ms] Coder 1 started compiling
+[0 ms] Coder 3 started compiling
+[0 ms] Coder 5 started compiling
+[0 ms] Coder 7 started compiling
+[1 ms] Coder 9 started compiling
+[1 ms] Coder 11 started compiling
+[1 ms] Coder 13 started compiling
+[1 ms] Coder 15 started compiling
+[1 ms] Coder 17 started compiling
+[2 ms] Coder 19 started compiling
+[114 ms] Coder 1 released dongles
+[114 ms] Coder 5 released dongles
+[114 ms] Coder 15 released dongles
+[114 ms] Coder 11 released dongles
+[114 ms] Coder 17 released dongles
+[114 ms] Coder 7 released dongles
+[114 ms] Coder 19 released dongles
+[114 ms] Coder 13 released dongles
+[114 ms] Coder 9 released dongles
+[114 ms] Coder 3 released dongles
+[178 ms] Coder 12 started compiling
+[178 ms] Coder 10 started compiling
+[179 ms] Coder 4 started compiling
+[179 ms] Coder 16 started compiling
+[179 ms] Coder 18 started compiling
+[179 ms] Coder 6 started compiling
+[179 ms] Coder 14 started compiling
+[179 ms] Coder 20 started compiling
+[179 ms] Coder 2 started compiling
+[179 ms] Coder 8 started compiling
+[285 ms] Coder 10 released dongles
+[285 ms] Coder 4 released dongles
+[286 ms] Coder 12 released dongles
+[286 ms] Coder 14 released dongles
+[286 ms] Coder 6 released dongles
+[286 ms] Coder 16 released dongles
+[286 ms] Coder 18 released dongles
+[286 ms] Coder 20 released dongles
+[286 ms] Coder 2 released dongles
+[286 ms] Coder 8 released dongles
+[348 ms] Coder 17 started compiling
+[348 ms] Coder 7 started compiling
+[348 ms] Coder 11 started compiling
+[348 ms] Coder 9 started compiling
+[348 ms] Coder 1 started compiling
+[348 ms] Coder 13 started compiling
+[348 ms] Coder 15 started compiling
+[348 ms] Coder 5 started compiling
+[348 ms] Coder 19 started compiling
+[348 ms] Coder 3 started compiling
+[458 ms] Coder 15 released dongles
+[458 ms] Coder 3 released dongles
+[458 ms] Coder 9 released dongles
+[458 ms] Coder 1 released dongles
+[459 ms] Coder 17 released dongles
+[459 ms] Coder 7 released dongles
+[459 ms] Coder 13 released dongles
+[459 ms] Coder 11 released dongles
+[459 ms] Coder 5 released dongles
+[459 ms] Coder 19 released dongles
+[520 ms] Coder 18 started compiling
+[520 ms] Coder 4 started compiling
+[520 ms] Coder 2 started compiling
+[520 ms] Coder 10 started compiling
+[520 ms] Coder 20 started compiling
+[520 ms] Coder 8 started compiling
+[520 ms] Coder 12 started compiling
+[520 ms] Coder 6 started compiling
+[520 ms] Coder 16 started compiling
+[520 ms] Coder 14 started compiling
+[630 ms] Coder 20 released dongles
+[630 ms] Coder 2 released dongles
+[631 ms] Coder 4 released dongles
+[631 ms] Coder 8 released dongles
+[631 ms] Coder 12 released dongles
+[631 ms] Coder 14 released dongles
+[631 ms] Coder 6 released dongles
+[631 ms] Coder 18 released dongles
+[631 ms] Coder 10 released dongles
+[631 ms] Coder 16 released dongles
+[695 ms] Coder 11 started compiling
+[695 ms] Coder 17 started compiling
+[695 ms] Coder 15 started compiling
+[695 ms] Coder 1 started compiling
+[695 ms] Coder 9 started compiling
+[695 ms] Coder 7 started compiling
+[695 ms] Coder 13 started compiling
+[695 ms] Coder 19 started compiling
+[695 ms] Coder 5 started compiling
+[695 ms] Coder 3 started compiling
+[807 ms] Coder 19 released dongles
+[807 ms] Coder 5 released dongles
+[807 ms] Coder 13 released dongles
+[807 ms] Coder 17 released dongles
+[807 ms] Coder 15 released dongles
+[807 ms] Coder 11 released dongles
+[807 ms] Coder 1 released dongles
+[808 ms] Coder 9 released dongles
+[808 ms] Coder 7 released dongles
+[808 ms] Coder 3 released dongles
+[869 ms] Coder 16 started compiling
+[869 ms] Coder 12 started compiling
+[869 ms] Coder 2 started compiling
+[869 ms] Coder 20 started compiling
+[869 ms] Coder 10 started compiling
+[869 ms] Coder 14 started compiling
+[869 ms] Coder 18 started compiling
+[869 ms] Coder 8 started compiling
+[869 ms] Coder 4 started compiling
+[869 ms] Coder 6 started compiling
+[980 ms] Coder 12 released dongles
+[981 ms] Coder 2 released dongles
+[981 ms] Coder 10 released dongles
+[981 ms] Coder 6 released dongles
+[981 ms] Coder 16 released dongles
+[981 ms] Coder 4 released dongles
+[981 ms] Coder 18 released dongles
+[981 ms] Coder 8 released dongles
+[981 ms] Coder 14 released dongles
+[981 ms] Coder 20 released dongles
+Coder 1: 3 compiles
+Coder 2: 3 compiles
+Coder 3: 3 compiles
+Coder 4: 3 compiles
+Coder 5: 3 compiles
+Coder 6: 3 compiles
+Coder 7: 3 compiles
+Coder 8: 3 compiles
+Coder 9: 3 compiles
+Coder 10: 3 compiles
+Coder 11: 3 compiles
+Coder 12: 3 compiles
+Coder 13: 3 compiles
+Coder 14: 3 compiles
+Coder 15: 3 compiles
+Coder 16: 3 compiles
+Coder 17: 3 compiles
+Coder 18: 3 compiles
+Coder 19: 3 compiles
+Coder 20: 3 compiles
+Number of coders: 20
+Start time: 981 ms
