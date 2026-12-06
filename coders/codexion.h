@@ -75,6 +75,7 @@ typedef struct s_sim
     int             stopped;
 }   t_sim;
 
+long    max(long a, long b);
 bool    ft_strcmp(const char *s1, const char *s2);
 bool    ft_atoi_safe(const char *str, int *result);
 bool    parse_config(int argc, char **args, t_config *config);

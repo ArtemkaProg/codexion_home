@@ -11,24 +11,6 @@ long get_time_ms(void)
     return (ts.tv_sec * 1000L) + (ts.tv_nsec / 1000000L);
 }
 
-// char	*ft_strdup(char *src)
-// {
-// 	int		i;
-// 	char	*res;
-
-// 	res = malloc(ft_strlen(src) + 1);
-// 	if (!res)
-// 		return (NULL);
-// 	i = 0;
-// 	while (src[i])
-// 	{
-// 		res[i] = src[i];
-// 		i++;
-// 	}
-// 	res[i] = '\0';
-// 	return (res);
-// }
-
 int ft_strcmp(const char *s1, const char *s2)
 {
 	while (*s1 && (*s1 == *s2))
@@ -57,4 +39,11 @@ bool    ft_atoi_safe(const char *str, int *result)
         return (false);
     *result = (int)num;
     return (true);
+}
+
+long max(long a, long b)
+{
+    if (a > b)
+        return (a);
+    return (b);
 }
