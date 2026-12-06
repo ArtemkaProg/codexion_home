@@ -193,16 +193,13 @@ static bool compile(t_coder *coder)
 static bool coder_finished(t_coder *coder)
 {
     t_sim *sim;
+    bool finished;
 
     sim = coder->sim;
     pthread_mutex_lock(&sim->scheduler.mutex);
-    if (coder->compile_count >= sim->config.required_compiles)
-    {
-        pthread_mutex_unlock(&sim->scheduler.mutex);
-        return (true);
-    }
+    finished = coder->compile_count >= sim->config.number_of_compiles_required;
     pthread_mutex_unlock(&sim->scheduler.mutex);
-    return (false);
+    return (finished);
 }
 
 void *coder_routine(void *arg)
@@ -218,6 +215,8 @@ void *coder_routine(void *arg)
         compiled = compile(coder);
         release_dongles(coder);
         if (!compiled)
+            break ;
+        if (coder_finished(coder))
             break ;
         if (!wait_phase(coder->sim, coder->sim->config.time_to_debug))
             break ;
