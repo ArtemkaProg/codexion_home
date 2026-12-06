@@ -46,6 +46,7 @@ static bool run_sim(t_sim *sim)
 {
     int created;
     bool success;
+    int i;
 
     if (!launch_monitor(sim))
         return (false);
@@ -59,6 +60,15 @@ static bool run_sim(t_sim *sim)
         pthread_mutex_unlock(&sim->scheduler.mutex);
     }
     join_coders(sim, created);
+    // temp
+    while (i < sim->config.number_of_coders)
+    {
+        printf("Coder %d: %d compiles\n",
+            sim->coders[i].id,
+            sim->coders[i].compile_count);
+        i++;
+    }
+    //
     pthread_join(sim->monitor, NULL);
     return (success);
 }

@@ -26,7 +26,11 @@ static bool check_burnout(t_sim *sim)
     while (i < sim->config.number_of_coders)
     {
         if (coder_burned_out(&sim->coders[i], now))
+        {
+            printf("[%ld ms] Coder %d burned out\n",
+                now - sim->start_time, sim->coders[i].id);
             return (true);
+        }
         i++;
     }
     return (false);
