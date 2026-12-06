@@ -8,7 +8,8 @@ SRCS = coders/main.c \
 		coders/init.c \
 		coders/clean.c \
 		coders/coder.c \
-		coders/scheduler.c
+		coders/scheduler.c \
+		coders/monitor.c
 
 OBJS = $(SRCS:.c=.o)
 
