@@ -195,6 +195,14 @@ static bool coder_finished(t_coder *coder)
     t_sim *sim;
 
     sim = coder->sim;
+    pthread_mutex_lock(&sim->scheduler.mutex);
+    if (coder->compile_count >= sim->config.required_compiles)
+    {
+        pthread_mutex_unlock(&sim->scheduler.mutex);
+        return (true);
+    }
+    pthread_mutex_unlock(&sim->scheduler.mutex);
+    return (false);
 }
 
 void *coder_routine(void *arg)
