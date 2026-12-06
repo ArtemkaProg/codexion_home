@@ -32,6 +32,16 @@ static bool launch_coders(t_sim *sim, int *created)
     return (true);
 }
 
+static launch_monitor(t_sim *sim)
+{
+    if (pthread_create(&sim->monitor, NULL, monitor_routine, sim) != 0)
+    {
+        printf("Error: Failed to create monitor thread\n");
+        return (false);
+    }
+    return (true);
+}
+
 static bool run_sim(t_sim *sim)
 {
     int created;
@@ -46,6 +56,7 @@ static bool run_sim(t_sim *sim)
         pthread_mutex_unlock(&sim->scheduler.mutex);
     }
     join_coders(sim, created);
+    pthread_join(sim->monitor, NULL);
     return (success);
 }
 

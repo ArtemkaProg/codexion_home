@@ -71,6 +71,7 @@ typedef struct s_sim
     t_coder         *coders;
     t_dongle        *dongles;
     t_scheduler     scheduler;
+    pthread_t       monitor;
     long            start_time;
     int             stopped;
 }   t_sim;
@@ -85,8 +86,8 @@ void    clean_sim(t_sim *sim);
 void    free_sim_arrays(t_sim *sim);
 void    *coder_routine(void *arg);
 bool    acquire_dongles(t_coder *coder);
-/* Caller holds scheduler.mutex for queue and dongle operations. */
 void    push_request(t_sim *sim, t_request request);
 bool    process_requests(t_sim *sim);
+void *monitor_routine(void *arg)
 
 #endif

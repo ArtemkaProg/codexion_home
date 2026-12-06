@@ -181,11 +181,13 @@ static bool compile(t_coder *coder)
         return (false);
     }
     coder->last_compile_start = get_time_ms();
+    pthread_cond_broadcast(&sim->scheduler.cond);
     pthread_mutex_unlock(&sim->scheduler.mutex);
     if (!wait_phase(sim, sim->config.time_to_compile))
         return (false);
     pthread_mutex_lock(&sim->scheduler.mutex);
     coder->compile_count++;
+    pthread_cond_broadcast(&sim->scheduler.cond);
     pthread_mutex_unlock(&sim->scheduler.mutex);
     return (true);
 }

@@ -1,4 +1,5 @@
 #include "codexion.h"
+#include <errno.h>
 
 static bool coder_burned_out(t_coder *coder, long now)
 {
