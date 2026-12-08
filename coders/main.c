@@ -74,6 +74,7 @@ static bool run_sim(t_sim *sim)
     return (success);
 }
 
+
 int main(int argc, char **args)
 {
     t_sim   sim;
