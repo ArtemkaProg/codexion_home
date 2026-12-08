@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   monitor_check.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: avalchuk <avalchuk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
-/*   Updated: 2026/12/08 12:15:29 by avalchuk         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:53:10 by avalchuk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ bool	check_burnout(t_sim *sim)
 	{
 		if (coder_burned_out(&sim->coders[i], now))
 		{
-			printf("[%ld ms] Coder %d burned out\n",
+			printf("%ld %d burned out\n",
 				now - sim->start_time, sim->coders[i].id);
 			return (true);
 		}

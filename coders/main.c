@@ -6,7 +6,7 @@
 /*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
-/*   Updated: 2026/12/08 12:20:39 by avalchuk         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:52:54 by avalchuk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ static bool	launch_monitor(t_sim *sim)
 static bool	run_sim(t_sim *sim)
 {
 	int		created;
-	int		i;
 	bool	success;
 
 	if (!launch_monitor(sim))
@@ -71,13 +70,6 @@ static bool	run_sim(t_sim *sim)
 		pthread_mutex_unlock(&sim->scheduler.mutex);
 	}
 	join_coders(sim, created);
-	i = 0;
-	while (i < sim->config.number_of_coders)
-	{
-		printf("Coder %d: %d compiles\n", sim->coders[i].id,
-			sim->coders[i].compile_count);
-		i++;
-	}
 	pthread_join(sim->monitor, NULL);
 	return (success);
 }
@@ -98,8 +90,6 @@ int	main(int argc, char **args)
 		clean_sim(&sim);
 		return (1);
 	}
-	printf("Number of coders: %d\n", sim.config.number_of_coders);
-	printf("Start time: %ld ms\n", get_time_ms() - sim.start_time);
 	clean_sim(&sim);
 	return (0);
 }

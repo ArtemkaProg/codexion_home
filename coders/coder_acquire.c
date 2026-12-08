@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   coder_acquire.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: avalchuk <avalchuk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
-/*   Updated: 2026/12/08 12:15:29 by avalchuk         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:47:50 by avalchuk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,9 +50,6 @@ bool	acquire_dongles(t_coder *coder)
 	}
 	set_request(coder, &request);
 	push_request(sim, request);
-	printf("[%ld ms] REQUEST Coder %d, seq=%ld, deadline=%ld\n",
-		get_time_ms() - sim->start_time, request.coder_id,
-		request.sequence, request.deadline - sim->start_time);
 	while (process_requests(sim))
 		;
 	acquired = wait_for_dongles(coder);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   coder_state.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: avalchuk <avalchuk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
-/*   Updated: 2026/12/08 12:15:29 by avalchuk         ###   ########.fr       */
+/*   Updated: 2026/12/08 13:20:19 by avalchuk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,6 @@ void	release_dongles(t_coder *coder)
 	available = get_time_ms() + sim->config.dongle_cooldown;
 	left->available_at = available;
 	right->available_at = available;
-	log_event(coder, "released dongles");
 	while (!sim->stopped && process_requests(sim))
 		;
 	pthread_cond_broadcast(&sim->scheduler.cond);

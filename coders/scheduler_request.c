@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   scheduler_request.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: avalchuk <avalchuk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
-/*   Updated: 2026/12/08 12:15:29 by avalchuk         ###   ########.fr       */
+/*   Updated: 2026/12/08 13:16:07 by avalchuk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ static bool	give_dongles(t_sim *sim, t_request *request)
 		return (false);
 	left->owner_id = coder->id;
 	right->owner_id = coder->id;
+	printf("%ld %d has taken a dongle\n",
+		get_time_ms() - sim->start_time, request->coder_id);
 	return (true);
 }
 
@@ -109,9 +111,6 @@ bool	process_requests(t_sim *sim)
 	request = sim->scheduler.heap[index];
 	if (!give_dongles(sim, &request))
 		return (false);
-	printf("[%ld ms] GRANT Coder %d, seq=%ld, deadline=%ld\n",
-		get_time_ms() - sim->start_time, request.coder_id,
-		request.sequence, request.deadline - sim->start_time);
 	cmp = fifo_request;
 	if (sim->config.scheduler == EDF)
 		cmp = edf_request;

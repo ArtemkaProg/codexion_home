@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   coder.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: avalchuk <avalchuk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
-/*   Updated: 2026/12/08 12:15:29 by avalchuk         ###   ########.fr       */
+/*   Updated: 2026/12/08 13:20:24 by avalchuk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static bool	compile(t_coder *coder)
 	}
 	coder->last_compile_start = get_time_ms();
 	pthread_cond_broadcast(&sim->scheduler.cond);
-	log_event(coder, "started compiling");
+	log_event(coder, "is compiling");
 	pthread_mutex_unlock(&sim->scheduler.mutex);
 	if (!wait_phase(sim, sim->config.time_to_compile))
 		return (false);
