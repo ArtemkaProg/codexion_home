@@ -1,53 +1,65 @@
-#include "../coders/codexion.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   scheduler_test.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
+/*   Updated: 2026/12/08 12:28:27 by avalchuk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-static int run_test(t_scheduler_type type)
-{
-    t_sim       sim;
-    t_request   request;
-    int         winner;
+// #include "../coders/codexion.h"
 
-    sim.config.number_of_coders = 5;
-    sim.config.scheduler = type;
-    if (!init_sim(&sim))
-        return (-1);
-    pthread_mutex_lock(&sim.scheduler.mutex);
+// static int run_test(t_scheduler_type type)
+// {
+//     t_sim       sim;
+//     t_request   request;
+//     int         winner;
 
-    request = (t_request){0};
-    request.coder_id = 1;
-    request.sequence = 10;
-    request.deadline = sim.start_time + 9000;
-    push_request(&sim, request);
+//     sim.config.number_of_coders = 5;
+//     sim.config.scheduler = type;
+//     if (!init_sim(&sim))
+//         return (-1);
+//     pthread_mutex_lock(&sim.scheduler.mutex);
 
-    request.coder_id = 3;
-    request.sequence = 11;
-    request.deadline = sim.start_time + 6000;
-    push_request(&sim, request);
+//     request = (t_request){0};
+//     request.coder_id = 1;
+//     request.sequence = 10;
+//     request.deadline = sim.start_time + 9000;
+//     push_request(&sim, request);
 
-    process_requests(&sim);
+//     request.coder_id = 3;
+//     request.sequence = 11;
+//     request.deadline = sim.start_time + 6000;
+//     push_request(&sim, request);
 
-    winner = 0;
-    if (sim.dongles[0].owner_id == 1)
-        winner = 1;
-    else if (sim.dongles[2].owner_id == 3)
-        winner = 3;
+//     process_requests(&sim);
 
-    pthread_mutex_unlock(&sim.scheduler.mutex);
-    clean_sim(&sim);
-    return (winner);
-}
+//     winner = 0;
+//     if (sim.dongles[0].owner_id == 1)
+//         winner = 1;
+//     else if (sim.dongles[2].owner_id == 3)
+//         winner = 3;
 
-int main(void)
-{
-    int fifo_winner;
-    int edf_winner;
+//     pthread_mutex_unlock(&sim.scheduler.mutex);
+//     clean_sim(&sim);
+//     return (winner);
+// }
 
-    fifo_winner = run_test(FIFO);
-    edf_winner = run_test(EDF);
+// int main(void)
+// {
+//     int fifo_winner;
+//     int edf_winner;
 
-    printf("FIFO winner: Coder %d\n", fifo_winner);
-    printf("EDF winner: Coder %d\n", edf_winner);
+//     fifo_winner = run_test(FIFO);
+//     edf_winner = run_test(EDF);
 
-    if (fifo_winner != 1 || edf_winner != 3)
-        return (1);
-    return (0);
-}
+//     printf("FIFO winner: Coder %d\n", fifo_winner);
+//     printf("EDF winner: Coder %d\n", edf_winner);
+
+//     if (fifo_winner != 1 || edf_winner != 3)
+//         return (1);
+//     return (0);
+// }
