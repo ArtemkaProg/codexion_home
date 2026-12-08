@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   coder_time.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: avalchuk <avalchuk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
-/*   Updated: 2026/12/08 12:15:29 by avalchuk         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:12:13 by avalchuk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,13 @@ long	cooldown_end(t_sim *sim)
 	i = 0;
 	while (i < sim->scheduler.size)
 	{
-		ready_at = request_cooldown_end(sim, &sim->scheduler.heap[i]);
-		if (ready_at != 0 && (nearest == 0 || ready_at < nearest))
-			nearest = ready_at;
+		if (request_has_priority(sim, i))
+		{
+			ready_at = request_cooldown_end(sim,
+					&sim->scheduler.heap[i]);
+			if (ready_at != 0 && (nearest == 0 || ready_at < nearest))
+				nearest = ready_at;
+		}
 		i++;
 	}
 	return (nearest);

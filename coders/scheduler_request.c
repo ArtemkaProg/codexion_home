@@ -6,7 +6,7 @@
 /*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
-/*   Updated: 2026/12/08 13:16:07 by avalchuk         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:10:56 by avalchuk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ static bool	give_dongles(t_sim *sim, t_request *request)
 		return (false);
 	left->owner_id = coder->id;
 	right->owner_id = coder->id;
+	printf("%ld %d has taken a dongle\n",
+		get_time_ms() - sim->start_time, request->coder_id);
 	printf("%ld %d has taken a dongle\n",
 		get_time_ms() - sim->start_time, request->coder_id);
 	return (true);
@@ -71,7 +73,8 @@ static int	find_available_request(t_sim *sim)
 	i = 0;
 	while (i < scheduler->size)
 	{
-		if (request_ready(sim, &scheduler->heap[i]))
+		if (request_ready(sim, &scheduler->heap[i])
+			&& request_has_priority(sim, i))
 		{
 			if (best == -1
 				|| cmp(&scheduler->heap[i], &scheduler->heap[best]))

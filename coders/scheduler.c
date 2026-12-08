@@ -6,7 +6,7 @@
 /*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
-/*   Updated: 2026/12/08 12:40:09 by avalchuk         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:28:51 by avalchuk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,50 @@ bool	edf_request(t_request *a, t_request *b)
 	if (a->deadline != b->deadline)
 		return (a->deadline < b->deadline);
 	return (a->sequence < b->sequence);
+}
+
+static bool	edf_has_priority(t_sim *sim, int index)
+{
+	t_request	*heap;
+	t_coder		*first;
+	t_coder		*current;
+
+	if (index == 0)
+		return (true);
+	heap = sim->scheduler.heap;
+	first = &sim->coders[heap[0].coder_id - 1];
+	current = &sim->coders[heap[index].coder_id - 1];
+	return (first->left_dongle == current->left_dongle
+		|| first->left_dongle == current->right_dongle
+		|| first->right_dongle == current->left_dongle
+		|| first->right_dongle == current->right_dongle);
+}
+
+bool	request_has_priority(t_sim *sim, int index)
+{
+	t_request	*heap;
+	bool		(*cmp)(t_request *, t_request *);
+	int			i;
+
+	heap = sim->scheduler.heap;
+	cmp = fifo_request;
+	if (sim->config.scheduler == EDF)
+		return (edf_has_priority(sim, index));
+	if (sim->config.scheduler == EDF)
+		cmp = edf_request;
+	i = 0;
+	while (i < sim->scheduler.size)
+	{
+		if (i != index && cmp(&heap[i], &heap[index]))
+		{
+			if (requests_conflict(
+					&sim->coders[heap[i].coder_id - 1],
+					&sim->coders[heap[index].coder_id - 1]))
+				return (false);
+		}
+		i++;
+	}
+	return (true);
 }
 
 void	push_request(t_sim *sim, t_request request)

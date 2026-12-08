@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   codexion.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: avalchuk <avalchuk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
-/*   Updated: 2026/12/08 12:15:29 by avalchuk         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:10:01 by avalchuk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,6 +97,7 @@ void	clean_sim(t_sim *sim);
 void	free_sim_arrays(t_sim *sim);
 void	*coder_routine(void *arg);
 bool	acquire_dongles(t_coder *coder);
+bool	request_has_priority(t_sim *sim, int index);
 void	push_request(t_sim *sim, t_request request);
 bool	process_requests(t_sim *sim);
 void	*monitor_routine(void *arg);

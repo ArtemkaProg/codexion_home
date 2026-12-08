@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: avalchuk <avalchuk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
-/*   Updated: 2026/12/08 12:15:29 by avalchuk         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:52:28 by avalchuk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,20 +33,6 @@ static void	init_coders_dongles(t_sim *sim)
 	}
 }
 
-static bool	init_cond(t_sim *sim)
-{
-	pthread_condattr_t	attr;
-	int					status;
-
-	if (pthread_condattr_init(&attr) != 0)
-		return (false);
-	if (pthread_condattr_setclock(&attr, CLOCK_MONOTONIC) != 0)
-		return (pthread_condattr_destroy(&attr), false);
-	status = pthread_cond_init(&sim->scheduler.cond, &attr);
-	pthread_condattr_destroy(&attr);
-	return (status == 0);
-}
-
 static bool	init_scheduler(t_sim *sim)
 {
 	sim->scheduler.heap = malloc(sizeof(t_request)
@@ -61,7 +47,7 @@ static bool	init_scheduler(t_sim *sim)
 		free(sim->scheduler.heap);
 		return (false);
 	}
-	if (!init_cond(sim))
+	if (pthread_cond_init(&sim->scheduler.cond, NULL) != 0)
 	{
 		pthread_mutex_destroy(&sim->scheduler.mutex);
 		free(sim->scheduler.heap);
