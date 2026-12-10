@@ -6,7 +6,7 @@
 /*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
-/*   Updated: 2026/12/10 12:20:09 by avalchuk         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:27:01 by avalchuk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,7 @@ bool	edf_request(t_request *a, t_request *b)
 // 	heap = sim->scheduler.heap;
 // 	first = &sim->coders[heap[0].coder_id - 1];
 // 	current = &sim->coders[heap[index].coder_id - 1];
-// 	return (first->left_dongle == current->left_dongle
-// 		|| first->left_dongle == current->right_dongle
-// 		|| first->right_dongle == current->left_dongle
-// 		|| first->right_dongle == current->right_dongle);
+// 	return (!requests_conflict(first, current));
 // }
 
 bool	requests_conflict(t_coder *a, t_coder *b)

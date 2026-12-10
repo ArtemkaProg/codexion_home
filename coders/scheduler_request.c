@@ -6,7 +6,7 @@
 /*   By: avalchuk <avalchuk@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:15:29 by avalchuk          #+#    #+#             */
-/*   Updated: 2026/12/08 16:10:56 by avalchuk         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:32:35 by avalchuk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,10 +60,10 @@ static bool	request_ready(t_sim *sim, t_request *request)
 
 static int	find_available_request(t_sim *sim)
 {
-	t_scheduler	*scheduler;
 	bool		(*cmp)(t_request *, t_request *);
-	int			best;
 	int			i;
+	int			best;
+	t_scheduler	*scheduler;
 
 	scheduler = &sim->scheduler;
 	cmp = fifo_request;
@@ -74,7 +74,8 @@ static int	find_available_request(t_sim *sim)
 	while (i < scheduler->size)
 	{
 		if (request_ready(sim, &scheduler->heap[i])
-			&& request_has_priority(sim, i))
+			&& (sim->config.scheduler == EDF
+				|| request_has_priority(sim, i)))
 		{
 			if (best == -1
 				|| cmp(&scheduler->heap[i], &scheduler->heap[best]))
